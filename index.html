@@ -273,6 +273,7 @@ const FMT = {
   EMOM:    {name:'Por minuto',              tag:'EMOM'},
   CHIPPER: {name:'Lista corrida',           tag:'CHIPPER'},
   CONTROL: {name:'Circuito controlado',     tag:'CONTROLADO'},
+  REST:    {name:'Día libre',               tag:'DESCANSO'},
 };
 
 // Entrada en calor (igual todos los días de fuerza)
@@ -387,6 +388,8 @@ function skill(rounds,moves){return {k:'skill',rounds,moves};}
 function mob(moves,label){return {k:'mob',rounds:1,moves,label};}
 function run(presc,cue){return {k:'run',presc,cue};}
 function circ(o){return Object.assign({k:'circ'},o);}
+// Semana de vacaciones (Mes 3, S7): un único bloque de descanso por día.
+const VACACIONES = circ({fmt:'REST',dur:'vacaciones',name:'Descanso',title:'Sin gimnasio esta semana',steps:['Caminá, nadá o movete como tengas ganas.','Nada de barra ni de ir al fallo: el test es el lunes 4 de enero.']});
 // circ opts: {fmt, dur, title, scheme, steps, note, name}
 
 // =====================================================================
@@ -589,7 +592,7 @@ const PROGRAM = {
     {
       n:3, name:'Mes 3',
       weeks:[
-        { n:1, theme:'Acumulación', note:'Arrancá con el peso con el que cerraste el Mes 2. Este bloque va hacia un pico: se suma trabajo ahora para poder empujar fuerte en la Semana 3 y testear en la 4.',
+        { n:1, theme:'Acumulación', note:'Arrancá con el peso con el que cerraste el Mes 2. Este bloque va hacia un pico: se suma trabajo ahora para poder empujar fuerte en la Semana 3. Por las fiestas, el test pasó a la primera semana de enero (Semana 8): en el medio van una descarga, una recarga, un segundo pico y una semana de vacaciones.',
           days:{
             A:[ heavy('Sentadilla con barra','5×5','principal','Donde cerraste el Mes 2.',105),
                 heavy('Peso muerto','4×5','principal','Moderado: va después de la sentadilla.',92.5),
@@ -658,7 +661,74 @@ const PROGRAM = {
                 circ({fmt:'CONTROL',dur:'3 vueltas',title:'Suave, sin contrarreloj',steps:['10 wall ball','8 saltos al cajón']}) ],
             D:[ circ({fmt:'FOR_TIME',dur:'21-15-9',name:'"Fran"',title:'Thrusters con mancuernas + Dominadas',scheme:'21-15-9',note:'Benchmark clásico. Fraccioná las dominadas desde el arranque. Anotá el tiempo.'}) ],
           }},
-        { n:4, theme:'Test y descarga', deload:true, note:'Semana corta: bajás todo el trabajo accesorio y usás la frescura para medir. Los días A y B son el test de tus levantamientos; anotá los números, que son los que vas a querer comparar al armar el Mes 4.',
+        // Fin de año (dic 2026): el test se pasó a la primera semana de enero.
+        // Entre el pico (S3) y el test (S8) va un mini-bloque que vuelve a
+        // llevar al pico: descarga → recarga → segundo pico → vacaciones.
+        { n:4, theme:'Descarga', deload:true, note:'Semana de recuperación después del pico. El test se pasó a la primera semana de enero (Semana 8): acá no se busca peso, solo moverse prolijo. Si salteaste el lunes, hacé el día A el sábado en lugar del D.',
+          days:{
+            A:[ heavy('Sentadilla con barra','3×3','principal','Moderado: sin buscar peso.',100),
+                heavy('Peso muerto','3×3','principal','Moderado y prolijo.',87.5),
+                core(2,['Bicho muerto — 12 por lado','Plancha — 40 seg']) ],
+            B:[ heavy('Press militar','3×3','principal','Moderado.',47.5),
+                heavy('Dominadas','3×5','secundaria','Sin lastre y lejos del fallo.'),
+                core(2,['Giros rusos — 20','Plancha lateral — 30 seg por lado']),
+                run('3 × 400 m a ritmo cómodo','Pausa amplia.') ],
+            C:[ heavy('Clean and jerk','4×2','principal','Liviano y técnico.',50),
+                heavy('Snatch','3×3','secundaria','Liviano.',45),
+                core(2,['Aguante hueco — 30 seg','V-ups — 10']),
+                circ({fmt:'CONTROL',dur:'3 vueltas',title:'Sin contrarreloj',steps:['10 balanceos con pesa rusa','8 saltos al cajón']}) ],
+            D:[ circ({fmt:'CONTROL',dur:'suave',name:'Aeróbico suave',title:'Trote cómodo de 30 min + práctica de saltos con soga',steps:['Trote cómodo — 30 min','Práctica de saltos con soga (técnica, sin apuro)']}) ],
+          }},
+        { n:5, theme:'Recarga', note:'Volvés a cargar después de la descarga, un escalón abajo de la Semana 2. Es el primer paso hacia el test de enero: series de 3, accesorios completos y circuitos cortos.',
+          days:{
+            A:[ heavy('Sentadilla con barra','5×3','principal','Un escalón abajo de la Semana 2.',112.5),
+                heavy('Peso muerto','4×3','principal','Firme y prolijo.',97.5),
+                ss(3,['Sentadilla con pausa — 4','Zancadas inversas — 8 por pierna · 17,5 kg'],'Superserie'),
+                iso(3,['Curl femoral — 12 · 55 kg','Elevaciones de gemelos — 20 · 60 kg']),
+                core(3,['Rueda abdominal — 12','Plancha lateral — 40 seg por lado']),
+                circ({fmt:'AMRAP',dur:'8 min',title:'Rondas de 3 ejercicios',steps:['10 balanceos con pesa rusa','10 saltos al cajón','10 wall ball'],note:'Corto: la prioridad es la barra. Anotá las vueltas.'}) ],
+            B:[ heavy('Press militar','5×3','principal','Un escalón abajo de la Semana 2.',52.5),
+                heavy('Dominadas con lastre','4×5','secundaria','Con lastre si podés; si no, al máximo sin peso.'),
+                ss(3,['Press de banca con barra — 8 · 60 kg','Remo Pendlay — 8 · 60 kg'],'Superserie'),
+                iso(3,['Elevaciones laterales — 12 · 15 kg','Curl martillo — 12 · 25 kg','Extensión de tríceps — 12 · 22,5 kg']),
+                core(3,['Giros rusos — 24','Aguante hueco — 40 seg']),
+                run('5 × 400 m fuerte','90 seg de pausa.') ],
+            C:[ heavy('Clean and jerk','6×2','principal','Técnico y explosivo, sin buscar récord.',62.5),
+                heavy('Snatch','4×3','secundaria','Prolijo.',50),
+                ss(3,['Push press — 6 · 50 kg','Jalón al pecho — 10 · 60 kg'],'Superserie'),
+                iso(3,['Encogimientos — 15 · 27,5 kg','Face pull — 15 · 45 kg']),
+                core(3,['V-ups — 15','Plancha — 50 seg']),
+                circ({fmt:'AMRAP',dur:'10 min',title:'Rondas de 3 ejercicios',steps:['8 thrusters con mancuernas','10 saltos al cajón','20 saltos con soga dobles'],note:'Anotá las vueltas.'}) ],
+            D:[ ss(3,['Curl martillo — 15 · 25 kg','Extensión de tríceps — 15 · 22,5 kg'],'Superserie 1'),
+                ss(3,['Elevaciones laterales — 20 · 15 kg','Face pull — 20 · 45 kg'],'Superserie 2'),
+                core(3,['Rueda abdominal — 12','Giros rusos — 24']) ],
+          }},
+        { n:6, theme:'Segundo pico', note:'Pico corto: series de 2 pesadas y poco volumen alrededor, con los kg de la Semana 3. Dejá 1 repetición en reserva; la idea es llegar fuerte a enero, no vaciarte. El viernes 25 el gimnasio está cerrado: el día C pasa al sábado (día D).',
+          days:{
+            A:[ heavy('Sentadilla con barra','4×2','principal','Los kg de la Semana 3. Si sale fácil, la última serie con 122,5.',120),
+                heavy('Peso muerto','3×2','principal','Pesado y prolijo.',105),
+                ss(2,['Zancadas inversas — 8 por pierna · 17,5 kg','Subidas al cajón — 8 por pierna · 12,5 kg'],'Superserie'),
+                iso(2,['Curl femoral — 12 · 55 kg','Elevaciones de gemelos — 15 · 60 kg']),
+                core(3,['Rueda abdominal — 12','Aguante hueco — 45 seg']),
+                circ({fmt:'CONTROL',dur:'3 vueltas',title:'Suave: esta semana la prioridad es la barra',steps:['10 wall ball','8 saltos al cajón']}) ],
+            B:[ heavy('Press militar','4×2','principal','Los kg de la Semana 3.',57.5),
+                heavy('Dominadas con lastre','4×4','secundaria','Con lastre si podés; si no, al máximo sin peso.'),
+                ss(2,['Press de banca con barra — 6 · 62,5 kg','Remo Pendlay — 8 · 60 kg'],'Superserie'),
+                iso(2,['Elevaciones laterales — 12 · 15 kg','Curl martillo — 12 · 25 kg']),
+                core(3,['Giros rusos — 24','Aguante hueco — 45 seg']),
+                run('4 × 400 m fuerte','2 min de pausa.') ],
+            C:[ circ({fmt:'REST',dur:'viernes 25',name:'Navidad',title:'Gimnasio cerrado',steps:['El día C de esta semana se hace el sábado (día D).']}) ],
+            D:[ heavy('Clean and jerk','5×2','principal','El día C, corrido al sábado. Pesado pero prolijo.',65),
+                heavy('Snatch','4×2','secundaria','Si se pone fea la técnica, bajá.',55),
+                ss(2,['Push press — 5 · 50 kg','Jalón al pecho — 10 · 60 kg'],'Superserie'),
+                iso(2,['Encogimientos — 15 · 27,5 kg','Elevaciones laterales — 12 · 15 kg']),
+                core(3,['V-ups — 15','Plancha — 50 seg']) ],
+          }},
+        { n:7, theme:'Vacaciones', deload:true, note:'Semana sin gimnasio. Movete como tengas ganas (caminar, nadar, trotar), pero nada de barra ni de ir al fallo: el descanso es parte del pico. El test es el lunes 4 de enero.',
+          days:{ A:[VACACIONES], B:[VACACIONES], C:[VACACIONES],
+                 D:[ circ({fmt:'REST',dur:'opcional',name:'Si tenés ganas',title:'Algo liviano, sin gimnasio',steps:['Trote o caminata cómoda — 30 min','La calistenia de la Semana 4 (en casa, solo colchoneta)']}) ],
+          }},
+        { n:8, theme:'Test', deload:true, note:'Primera semana de enero, de vuelta de las vacaciones: semana corta y fresca para medir. Los días A y B son el test de tus levantamientos; anotá los números, con ellos se ajustan los kg del Mes 4. Venís de una semana sin barra: hacé la entrada en calor completa y sumá una o dos series de aproximación de más.',
           days:{
             A:[ heavy('Sentadilla con barra','hasta 1×3 pesado','principal','TEST: subí de a poco hasta una serie de 3 que te salga firme. Anotá el peso. Referencia: en la Semana 2 hiciste 6×3 con 115 kg.'),
                 heavy('Peso muerto','hasta 1×3 pesado','principal','TEST: igual que la sentadilla. Si venís cansado, quedate con el peso que salga limpio. Referencia: 5×3 con 100 kg en la Semana 2.'),
@@ -891,6 +961,12 @@ const CALISTENIA = {
                   [2,['Bicho muerto — 12 por lado','Plancha — 40 seg']]) },
   },
 };
+// Mes 3, fin de año: la recarga repite la calistenia de la S2, el segundo
+// pico la de la S3 y el test la de la descarga; en vacaciones no hay.
+Object.assign(CALISTENIA[3], {
+  5:CALISTENIA[3][2], 6:CALISTENIA[3][3],
+  7:{E:[VACACIONES], F:[VACACIONES]}, 8:CALISTENIA[3][4],
+});
 // Se suman al plan: cada semana recibe sus dos sesiones de calistenia.
 PROGRAM.months.forEach(mo=>mo.weeks.forEach(w=>{
   const c=(CALISTENIA[mo.n]||{})[w.n];
@@ -986,7 +1062,7 @@ function renderSession(){
   // de recuperación puros (un único circuito controlado, que ya es la entrada en calor).
   // El calentamiento estándar (con series de aproximación a la barra) no aplica
   // ni a los días de recuperación pura ni a la calistenia, que trae el suyo propio.
-  const soloRecuperacion=blocks.length>0&&blocks.every(b=>b.k==='circ'&&b.fmt==='CONTROL');
+  const soloRecuperacion=blocks.length>0&&blocks.every(b=>b.k==='circ'&&(b.fmt==='CONTROL'||b.fmt==='REST'));
   if(!soloRecuperacion&&!dm.ownWarmup){ cont.appendChild(sectionLabel('Entrada en calor')); renderWarmup(cont); }
 
   let lastGroup=null,n=0;
@@ -1134,7 +1210,7 @@ function renderRef(){
     '<p class="info-p">• El peso máximo que movés en <strong>sentadilla, peso muerto y press militar</strong>.</p>'+
     '<p class="info-p">• El resultado de <strong>"Cindy"</strong> (Día D de la Semana 1). Se repite al arrancar cada mes: compará las vueltas con el mes anterior.</p>'+
     '<p class="info-p">• Los benchmarks de la Semana 3: <strong>triplete de carrera</strong> (Mes 1), <strong>"Helen"</strong> (Mes 2) y <strong>"Fran"</strong> (Mes 3). Guardá los tiempos para volver a medirlos más adelante.</p>'+
-    '<p class="info-p">La <strong>Semana 4 del Mes 3 es de test</strong>: los días A y B son cortos y sirven para medir sentadilla, peso muerto, press militar y dominadas con el cuerpo fresco. Esos números son el punto de partida del Mes 4. El clean and jerk y el snatch no se testean: son demasiado técnicos para ir al límite sin alguien que te mire.</p>'+
+    '<p class="info-p">La <strong>Semana 8 del Mes 3 (primera de enero) es de test</strong>: los días A y B son cortos y sirven para medir sentadilla, peso muerto, press militar y dominadas con el cuerpo fresco. Esos números son el punto de partida del Mes 4. El clean and jerk y el snatch no se testean: son demasiado técnicos para ir al límite sin alguien que te mire.</p>'+
     '<p class="info-p">Si esos números suben con el tiempo, estás mejor. Si no, ajustamos.</p>';
   c.appendChild(pr);
 }

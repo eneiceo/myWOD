@@ -52,7 +52,7 @@ git push -u origin main
 ## Características
 - ✅ Funciona offline (Service Worker)
 - ✅ Guarda tu posición (mes / semana / día) en el navegador (localStorage)
-- ✅ 3 meses de 4 semanas, con descarga, benchmarks y una semana de test al final del Mes 3
+- ✅ 4 meses con descarga y benchmarks; el Mes 3 se estiró a 8 semanas por las fiestas y termina con una semana de test (enero)
 - ✅ 3 días de gimnasio + 2 de calistenia + 1 extra opcional, con color y día de la semana
 - ✅ Vista Referencia: cómo leer series×reps, formatos de circuito y glosario de ejercicios
 - ✅ Estructura preparada para sumar más meses
